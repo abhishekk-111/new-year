@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050817" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta
+    name="description"
+    content="A peaceful Happy New Year 2027 experience with an enchanted glowing sakura tree sanctuary, northern lights, realistic glowing bouquet, sparkling text, and serene piano & nature music."
+  />
+  <meta property="og:title" content="Happy New Year 2027 — Enchanted Sakura &amp; Glowing Bouquet" />
+  <meta
+    property="og:description"
+    content="Tap the glowing bouquet or sakura tree for wishes beneath aurora skies, floating lanterns, and peaceful music."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preload" as="fetch" href="scene_data.json" crossorigin="anonymous" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d102b'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ffb8dc' opacity='0.45'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E"
+  />
+  <title>Happy New Year 2027 — Enchanted Sakura &amp; Glowing Bouquet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,500;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle golden-sakura scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Pure dark twilight base & atmospheric veil -->
+  <div class="scene-backdrop" id="sceneBackdrop" aria-hidden="true"></div>
+  <div class="scene-glow-veil" id="sceneGlowVeil" aria-hidden="true"></div>
+
+  <!-- Full-viewport live 3D parallax canvas -->
+  <canvas
+    id="sceneCanvas"
+    aria-label="Live drifting sakura petals, snow bokeh, twinkling stars, glowing butterflies, floating wish lanterns, dreamy fog, light orbs, snow globe and fireworks over an enchanted glowing cherry blossom tree"
+  ></canvas>
+
+  <!-- Subtle cinematic vignette -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Top-left live golden countdown pill -->
+  <aside class="countdown-pill" id="countdownPill" aria-live="polite">
+    <span class="pill-dot"></span>
+    <span class="pill-label" id="countdownLabel">Until 2027</span>
+    <strong id="countdownValue">--d --h --m --s</strong>
+  </aside>
+
+  <!-- Top-right interactive status badge -->
+  <div class="stage-badge" id="stageBadge" aria-live="polite">
+    <span class="stage-icon">🌸</span>
+    <span id="stageText">Waiting to bloom</span>
+  </div>
+
+  <!-- Minimal right-side chapter navigation dots -->
+  <aside class="chapter-nav" id="chapterNav" aria-label="Story chapters">
+    <button type="button" class="chapter-dot active" data-target="heroSection" title="Sanctuary"></button>
+    <button type="button" class="chapter-dot" data-target="chapterGarden" title="Sakura Night Paradise"></button>
+    <button type="button" class="chapter-dot" data-target="chapterLanterns" title="Floating Wish Notes"></button>
+    <button type="button" class="chapter-dot" data-target="chapterCountdown" title="Golden Countdown"></button>
+    <button type="button" class="chapter-dot" data-target="chapterGlobe" title="Sakura Snow Globe"></button>
+  </aside>
+
+  <!-- Interactive Storytelling Scroll Layers floating over pinned live canvas -->
+  <div class="story-scroller" id="storyScroller">
+    <!-- Hero: Sparkling Stylish Typography + Photorealistic Glowing Bouquet -->
+    <section class="story-section hero-section" id="heroSection">
+      <main class="wish-overlay" id="wishOverlay">
+        <div class="hero-stack">
+          <div class="hero-text-block">
+            <p class="eyebrow-tag">
+              <span class="eyebrow-star">✦</span>
+              Sakura Night Paradise
+              <span class="eyebrow-star">✦</span>
+            </p>
+
+            <div class="sparkle-title-wrap">
+              <p class="script-kicker" id="scriptKicker" data-text="Happy New Year">Happy New Year</p>
+              <span class="tx-spark sp1" aria-hidden="true"></span>
+              <span class="tx-spark sp2" aria-hidden="true"></span>
+              <span class="tx-spark sp3" aria-hidden="true"></span>
+            </div>
+
+            <div class="sparkle-year-wrap">
+              <h1 class="year-display" id="yearDisplay">
+                <span class="year-glow" data-text="2027">2027</span>
+              </h1>
+              <span class="tx-spark sp4" aria-hidden="true"></span>
+              <span class="tx-spark sp5" aria-hidden="true"></span>
+              <span class="tx-spark sp6" aria-hidden="true"></span>
+              <span class="tx-spark sp7" aria-hidden="true"></span>
+            </div>
+
+            <p class="recipient-line hidden" id="recipientLine"></p>
+            <p class="wish-quote" id="wishQuote">
+              May every falling petal carry away yesterday’s worries, and every blooming branch welcome a year of radiant peace.
+            </p>
+            <p class="sender-line hidden" id="senderLine"></p>
+          </div>
+
+          <!-- Photorealistic Glowing Luxury Flower Bouquet (tap/click for sparkle wish!) -->
+          <button
+            type="button"
+            class="glow-bouquet-wrap"
+            id="glowBouquetBtn"
+            aria-label="Tap glowing flower bouquet for a peaceful New Year wish"
+            title="Tap the bouquet for a glowing wish ✨"
+          >
+            <span class="bouquet-aura" aria-hidden="true"></span>
+            <span class="bouquet-sparkle s1" aria-hidden="true"></span>
+            <span class="bouquet-sparkle s2" aria-hidden="true"></span>
+            <span class="bouquet-sparkle s3" aria-hidden="true"></span>
+            <span class="bouquet-sparkle s4" aria-hidden="true"></span>
+            <span class="bouquet-sparkle s5" aria-hidden="true"></span>
+            <span class="bouquet-sparkle s6" aria-hidden="true"></span>
+            <canvas
+              id="bouquetCanvas"
+              class="bouquet-canvas"
+              width="380"
+              height="440"
+              aria-label="Python-generated glowing luxury bouquet of blush spiral roses, sakura cherry blossoms, lavender sweet peas, eucalyptus sprigs, frosted wrapping paper, satin ribbon bow and twinkling fairy lights"
+            ></canvas>
+            <span class="bouquet-caption">Tap for Wish ✨</span>
+          </button>
+        </div>
+
+        <p class="hint-line">Tap the bouquet or glowing tree for a wish · Move cursor for stardust · Scroll for the story</p>
+      </main>
+
+      <a href="#chapterGarden" class="scroll-cue" id="scrollCue" aria-label="Scroll to explore the Sakura Dream Garden">
+        <span class="scroll-cue-label">Scroll to explore</span>
+        <span class="scroll-cue-line" aria-hidden="true"><i></i></span>
+      </a>
+    </section>
+
+    <!-- Chapter I: Sakura Dream Garden & Zen Aesthetic -->
+    <section class="story-section chapter-section" id="chapterGarden">
+      <article class="glass-card story-card reveal-card align-left">
+        <p class="card-kicker"><span>Chapter I</span></p>
+        <h2 class="card-title">The Enchanted Sakura Sanctuary</h2>
+        <p class="card-body">
+          Beneath aurora ribbons and a moonlit Torii gate, our mathematically sculpted cherry blossom tree breathes with every gust of night wind. Move your cursor to weave glowing stardust through falling petals, fireflies, and dreaming butterflies.
+        </p>
+        <div class="card-tags" aria-label="Garden atmosphere details">
+          <span>3D Parallax</span>
+          <span>Glowing Butterflies</span>
+          <span>Dreamy Fog</span>
+          <span>Moonlit Torii</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="dock-btn dock-btn-gold" id="chapterStarBtn">✦ Summon Shooting Stars</button>
+          <button type="button" class="dock-btn" id="chapterBreezeBtn">🌬 Blossom Gust</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Chapter II: Floating Wish Notes & Japanese Paper Lanterns -->
+    <section class="story-section chapter-section" id="chapterLanterns">
+      <article class="glass-card story-card reveal-card align-left">
+        <p class="card-kicker"><span>Chapter II</span></p>
+        <h2 class="card-title">Release a Floating Wish Note</h2>
+        <p class="card-body">
+          Write a hope for new beginnings in 2027 and send it skyward on a glowing Japanese paper lantern. Click any drifting lantern note across the sky to read wishes floating in the moonlight.
+        </p>
+        <form id="lanternWishForm" class="lantern-form">
+          <input
+            type="text"
+            id="lanternWishInput"
+            maxlength="72"
+            placeholder="Write a dreamy wish for 2027…"
+            aria-label="Your floating wish note"
+            autocomplete="off"
+          />
+          <button type="submit" class="dock-btn dock-btn-primary">🏮 Release Lantern</button>
+        </form>
+        <div class="wish-chips" id="wishChips" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <!-- Chapter III: Golden Countdown & Midnight Celebration -->
+    <section class="story-section chapter-section" id="chapterCountdown">
+      <article class="glass-card story-card reveal-card align-left countdown-card">
+        <p class="card-kicker"><span>Chapter III</span></p>
+        <h2 class="card-title gold-heading">Golden Countdown to 2027</h2>
+        <p class="card-body" id="countdownSubtitle">
+          Every second glows closer to midnight — a gentle pause between what was and every beautiful beginning waiting to bloom.
+        </p>
+        <div class="gold-timer-grid" aria-live="polite">
+          <div class="gold-tile">
+            <span class="gold-num" id="cdDays">00</span>
+            <span class="gold-unit">Days</span>
+          </div>
+          <div class="gold-tile">
+            <span class="gold-num" id="cdHours">00</span>
+            <span class="gold-unit">Hours</span>
+          </div>
+          <div class="gold-tile">
+            <span class="gold-num" id="cdMinutes">00</span>
+            <span class="gold-unit">Minutes</span>
+          </div>
+          <div class="gold-tile">
+            <span class="gold-num" id="cdSeconds">00</span>
+            <span class="gold-unit">Seconds</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="dock-btn dock-btn-gold" id="midnightFinaleBtn">🎆 Midnight Fireworks Finale</button>
+          <button type="button" class="dock-btn" id="openPersonalizeCardBtn">✉ Personalize &amp; Share</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Chapter IV: Interactive Sakura Snow Globe -->
+    <section class="story-section chapter-section chapter-globe" id="chapterGlobe">
+      <article class="glass-card story-card reveal-card align-left">
+        <p class="card-kicker"><span>Chapter IV</span></p>
+        <h2 class="card-title">The Sakura Snow Globe</h2>
+        <p class="card-body">
+          Hold the entire winter blossom sanctuary inside a luminous crystal dome engraved for 2027. Shake the globe to swirl a dreamy vortex of snowfall, pink petals, and golden light orbs around the glowing tree.
+        </p>
+        <div class="card-actions">
+          <button type="button" class="dock-btn dock-btn-primary" id="globeToggleCardBtn">🔮 Enter Snow Globe</button>
+          <button type="button" class="dock-btn dock-btn-gold" id="globeShakeBtn">❄ Shake Snow Globe</button>
+          <a href="#heroSection" class="dock-btn">↑ Back to Sky</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="story-footer">
+      <p>Sakura Night Paradise · Happy New Year 2027 · Crafted with Python, Canvas &amp; Web Audio</p>
+    </footer>
+  </div>
+
+  <!-- Floating magical blossom wish popup -->
+  <aside class="flower-wish-popup hidden" id="flowerWishPopup" role="status" aria-live="polite">
+    <div class="fw-glow" aria-hidden="true"></div>
+    <button class="fw-close" id="closeFlowerWishBtn" type="button" aria-label="Close flower wish">×</button>
+    <p class="fw-label">✨ Blossom Wish</p>
+    <p class="fw-text" id="flowerWishText"></p>
+    <p class="fw-sub">Happy New Year 2027 · Tap bouquet or tree for more wishes</p>
+  </aside>
+
+  <!-- Floating bottom control dock -->
+  <nav class="control-dock" id="controlDock" aria-label="Animation and sound controls">
+    <button class="dock-btn dock-btn-primary" id="playMusicBtn" type="button" title="Play or pause song (M)">
+      <span class="btn-icon" id="musicIcon">♫</span>
+      <span class="btn-label" id="musicLabel">Play Song</span>
+      <span class="eq-bars" id="eqBars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+    <button class="dock-btn" id="trackBtn" type="button" title="Switch peaceful melody">
+      <span class="btn-icon">♪</span>
+      <span class="btn-label" id="trackLabel">Starlight Sanctuary</span>
+    </button>
+
+    <button class="dock-btn active-soft" id="windToggleBtn" type="button" title="Toggle peaceful nature sounds (W)">
+      <span class="btn-icon">🌿</span>
+      <span class="btn-label" id="windLabel">Nature On</span>
+    </button>
+
+    <div class="volume-wrap" title="Master Volume">
+      <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Sound volume" />
+    </div>
+
+    <span class="dock-divider" aria-hidden="true"></span>
+
+    <button class="dock-btn" id="blowBtn" type="button" title="Blow a magical gust of petals and snow (Space)">
+      <span class="btn-icon">🌬</span>
+      <span class="btn-label">Breeze</span>
+    </button>
+
+    <button class="dock-btn" id="fireworkBtn" type="button" title="Launch New Year fireworks (F)">
+      <span class="btn-icon">✨</span>
+      <span class="btn-label">Fireworks</span>
+    </button>
+
+    <button class="dock-btn" id="globeToggleBtn" type="button" title="Toggle Sakura Snow Globe mode (G)">
+      <span class="btn-icon">🔮</span>
+      <span class="btn-label" id="globeLabel">Snow Globe</span>
+    </button>
+
+    <button class="dock-btn" id="replayBtn" type="button" title="Replay Python tree growth from seed (R)">
+      <span class="btn-icon">↻</span>
+      <span class="btn-label">Replay</span>
+    </button>
+
+    <button class="dock-btn" id="wishBtn" type="button" title="Personalize &amp; share your wish">
+      <span class="btn-icon">✉</span>
+      <span class="btn-label">Personalize</span>
+    </button>
+  </nav>
+
+  <!-- Opening cinema curtain to unlock Web Audio -->
+  <section class="intro-curtain" id="introCurtain" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-card">
+      <p class="intro-tag">✦ Happy New Year 2027 ✦</p>
+      <h2 class="intro-title" id="introTitle">Starlight Sakura Sanctuary</h2>
+      <p class="intro-sub">
+        Step beneath aurora skies, glowing cherry blossoms, floating lanterns, and a radiant luxury bouquet —
+        accompanied by four peaceful piano, flute &amp; nature melodies.
+      </p>
+      <button class="begin-btn" id="beginBtn" type="button">
+        <span class="begin-petal">💐</span>
+        <span>Enter &amp; Play Peaceful Music</span>
+      </button>
+      <p class="intro-note">Works on mobile &amp; desktop · 4 calm instrumental songs + breeze, brook &amp; night nature sounds</p>
+    </div>
+  </section>
+
+  <!-- Personalize & share New Year wish modal -->
+  <div class="modal-backdrop hidden" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close modal">×</button>
+      <h3 id="wishModalTitle">Personalize Your 2027 Wish</h3>
+      <p class="modal-sub">Add a name and blessing to create a shareable greeting link that works right on GitHub Pages &amp; mobile.</p>
+
+      <form id="wishForm" class="wish-form">
+        <label>
+          <span>To (Recipient)</span>
+          <input type="text" id="toInput" maxlength="48" placeholder="e.g., Dear Family &amp; Friends" />
+        </label>
+        <label>
+          <span>From (Your Name)</span>
+          <input type="text" id="fromInput" maxlength="48" placeholder="e.g., With love, Alex" />
+        </label>
+        <label>
+          <span>New Year Message</span>
+          <textarea id="messageInput" rows="3" maxlength="280" placeholder="Write a warm wish for 2027..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="dock-btn" id="randomWishBtn">✨ Random Blessing</button>
+          <button type="submit" class="dock-btn dock-btn-primary">Apply Wish</button>
+        </div>
+      </form>
+
+      <div class="share-row">
+        <input type="text" id="shareUrlOutput" readonly aria-label="Shareable greeting link" />
+        <button type="button" class="dock-btn" id="copyLinkBtn">Copy Link</button>
+      </div>
+      <p class="save-status" id="saveStatus" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="music.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
